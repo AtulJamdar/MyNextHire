@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { Login } from './pages/Login'
+import { Stores } from './pages/Stores'
 
 
 function App() {
@@ -6,9 +8,8 @@ function App() {
 
   return (
     <>
-        <h1 className="text-3xl font-bold underline text-amber-700">
-    Hello world!
-  </h1>
+        <Route path="/login" element={<Login />} />
+<Route path="/stores" element={<Stores />} />
     </>
   )
 }

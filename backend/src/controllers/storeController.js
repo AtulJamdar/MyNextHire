@@ -1,11 +1,11 @@
-import pool from "../db.js";
+import pool from "../config/db.js";
 
 
-export const createStore = async (res , res) => {
+export const createStore = async (req , res) => {
     try {
         const {name, email, address, owner_id} = req.body;
     if(!name || !email || !address || !owner_id){
-        return res.status(401).json({message:"All fields are required"});
+        return res.status(400).json({message:"All fields are required"});
         
 
     }
