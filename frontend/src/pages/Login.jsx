@@ -1,7 +1,3 @@
-// 1. useState se email, password
-// 2. handleSubmit me fetch("http://localhost:5000/api/auth/login", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({email, password}) })
-// 3. Response se token + user nikal ke localStorage me save kar: localStorage.setItem("token", token)
-// 4. Agar role === 'admin' to /admin pe bhej, warna /stores pe
 import React from 'react'
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -40,7 +36,7 @@ export const Login = () => {
       localStorage.setItem("user", JSON.stringify(user));
 
       if (user.role === "admin") {
-        navigate("/admin");
+        navigate("/stores");
       } else {
         navigate("/stores");
       }
