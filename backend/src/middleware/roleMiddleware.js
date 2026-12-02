@@ -8,3 +8,10 @@ export const isAdmin = (req,res,next) =>{
   next();
 
 };
+
+export const isStoreOwner = (req, res, next) => {
+  if (!req.user || req.user.role !== "store_owner") {
+    return res.status(403).json({ message: "Access denied, Store Owner only" });
+  }
+  next();
+};

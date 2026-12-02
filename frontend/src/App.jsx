@@ -4,6 +4,7 @@ import { Stores } from "./pages/Stores";
 import { Signup } from "./pages/Signup";
 import { Admin } from "./pages/Admin";
 import { Owner } from "./pages/Owner";
+import { UpdatePassword } from "./pages/UpdatePassword";
 
 const ProtectedRoute = ({ children }) => {
   const token = localStorage.getItem("token");
@@ -40,6 +41,14 @@ function App() {
         element={
           <ProtectedRoute>
             <Owner />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/update-password"
+        element={
+          <ProtectedRoute>
+            <UpdatePassword />
           </ProtectedRoute>
         }
       />
