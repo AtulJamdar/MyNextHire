@@ -8,6 +8,7 @@ export const Admin = () => {
     totalRatings: 0,
   });
   const [users, setUsers] = useState([]);
+  const [sortOrder, setSortOrder] = useState("asc");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [address, setAddress] = useState("");
@@ -88,6 +89,13 @@ export const Admin = () => {
     navigate("/login");
   };
 
+  const sortedUsers = [...users].sort((a, b) => {
+    if (sortOrder === "asc") {
+      return a.name.localeCompare(b.name);
+    }
+    return b.name.localeCompare(a.name);
+  });
+
   return (
     <div className="max-w-5xl mx-auto p-6">
       <div className="flex justify-between items-center mb-6">
@@ -167,7 +175,15 @@ export const Admin = () => {
       </div>
 
       <div className="bg-white border border-gray-200 rounded p-4">
-        <h3 className="text-xl font-bold mb-4">Users List</h3>
+        <div className="flex justify-between items-center mb-4">
+          <h3 className="text-xl font-bold">Users List</h3>
+          <button
+            onClick={() => setSortOrder(sortOrder === "asc" ? "desc" : "asc")}
+            className="bg-blue-500 text-white px-3 py-1 rounded text-sm"
+          >
+            Sort Name: {sortOrder === "asc" ? "A-Z" : "Z-A"}
+          </button>
+        </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
@@ -179,7 +195,7 @@ export const Admin = () => {
               </tr>
             </thead>
             <tbody>
-              {users.map((user) => (
+              {sortedUsers.map((user) => (
                 <tr key={user.id} className="border-b border-gray-100">
                   <td className="p-2">{user.name}</td>
                   <td className="p-2">{user.email}</td>

@@ -25,26 +25,28 @@ export const createStore = async (req , res) => {
 }
 
 
-//getallstores
-
 export const getAllStores = async (req, res) => {
   try {
-    const stores = await pool.query(`
+    const stores = await pool.query(
+      `
       SELECT 
         s.*,
         COALESCE(AVG(r.rating), 0) AS avg_rating,
-        COUNT(r.id) AS total_ratings
+        COUNT(r.id) AS total_ratings,
+        MAX(CASE WHEN r.user_id = $1 THEN r.rating END) AS user_rating
       FROM stores s
       LEFT JOIN ratings r
       ON s.id = r.store_id
       GROUP BY s.id
       ORDER BY s.id ASC
-    `);
+    `,
+      [req.user.id]
+    );
 
-    return res.status(200).json({stores: stores.rows,});
+    return res.status(200).json({ stores: stores.rows });
   } catch (error) {
     console.error("Get Stores Error:", error);
-    return res.status(500).json({message: "Internal Server Error"});
+    return res.status(500).json({ message: "Internal Server Error" });
   }
 };
 
