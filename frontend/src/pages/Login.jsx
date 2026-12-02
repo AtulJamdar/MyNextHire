@@ -36,7 +36,9 @@ export const Login = () => {
       localStorage.setItem("user", JSON.stringify(user));
 
       if (user.role === "admin") {
-        navigate("/stores");
+        navigate("/admin");
+      } else if (user.role === "store_owner") {
+        navigate("/owner");
       } else {
         navigate("/stores");
       }
